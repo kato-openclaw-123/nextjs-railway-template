@@ -9,8 +9,8 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies (use npm install to ensure devDeps are installed and handle lockfile mismatches)
-RUN npm install
+# Install dependencies (ignore scripts to avoid postinstall failing due to missing schema)
+RUN npm install --ignore-scripts
 
 # Copy source code
 COPY . .
